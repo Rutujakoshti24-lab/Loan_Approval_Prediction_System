@@ -1,0 +1,181 @@
+{
+  "recommended_model": "xgboost",
+  "dataset_source": "calibrated_benchmark_with_xg_teacher",
+  "total_samples": 4270,
+  "train_samples": 3416,
+  "test_samples": 854,
+  "approved_class_label": 0,
+  "rejected_class_label": 1,
+  "features": [
+    "no_of_dependents",
+    "education",
+    "self_employed",
+    "income_annum",
+    "loan_amount",
+    "loan_term",
+    "cibil_score",
+    "residential_assets_value",
+    "commercial_assets_value",
+    "luxury_assets_value",
+    "bank_asset_value"
+  ],
+  "models": {
+    "xgboost": {
+      "name": "XGBoost Classifier",
+      "short_name": "XGBoost",
+      "family": "Gradient Boosted Trees",
+      "recommended": true,
+      "badge": "Recommended",
+      "recommendation_reason": "Best suited for tabular financial classification with sharp non-linear thresholds (such as CIBIL score cutoffs, loan-term interactions, and debt-to-income ratios) plus built-in L1/L2 regularization.",
+      "strengths": [
+        "Captures complex non-linear credit rules and feature interactions",
+        "Regularized boosting prevents overfitting on noisy applicant profiles",
+        "Scale-invariant on skewed asset and income distributions"
+      ],
+      "id": "xgboost",
+      "artifact": "models/xgboost.pkl",
+      "metrics": {
+        "accuracy": 0.9707,
+        "precision": 0.9686,
+        "recall": 0.985,
+        "f1_weighted": 0.9706,
+        "roc_auc": 0.9798,
+        "cv_f1_mean": 0.969,
+        "cv_f1_std": 0.0061,
+        "train_time_ms": 815.7,
+        "test_infer_ms": 12.36
+      },
+      "feature_importances": {
+        "no_of_dependents": 0.0223,
+        "education": 0.018,
+        "self_employed": 0.0214,
+        "income_annum": 0.03,
+        "loan_amount": 0.0391,
+        "loan_term": 0.09,
+        "cibil_score": 0.6951,
+        "residential_assets_value": 0.0217,
+        "commercial_assets_value": 0.019,
+        "luxury_assets_value": 0.0233,
+        "bank_asset_value": 0.0201
+      }
+    },
+    "hist_gradient_boosting": {
+      "name": "HistGradientBoosting Classifier",
+      "short_name": "HistGB",
+      "family": "Histogram Gradient Boosting",
+      "recommended": false,
+      "badge": "Runner-Up",
+      "recommendation_reason": "LightGBM-inspired histogram boosting built natively into scikit-learn; delivers near-XGBoost accuracy with fast training and low memory usage.",
+      "strengths": [
+        "Fast histogram-based splitting on continuous income and asset values",
+        "Strong non-linear decision boundaries with native scikit-learn support",
+        "Zero extra native runtime dependencies"
+      ],
+      "id": "hist_gradient_boosting",
+      "artifact": "models/hist_gradient_boosting.pkl",
+      "metrics": {
+        "accuracy": 0.9731,
+        "precision": 0.9757,
+        "recall": 0.9812,
+        "f1_weighted": 0.973,
+        "roc_auc": 0.9782,
+        "cv_f1_mean": 0.9702,
+        "cv_f1_std": 0.0073,
+        "train_time_ms": 487.8,
+        "test_infer_ms": 14.95
+      },
+      "feature_importances": {
+        "no_of_dependents": 0.0909,
+        "education": 0.0909,
+        "self_employed": 0.0909,
+        "income_annum": 0.0909,
+        "loan_amount": 0.0909,
+        "loan_term": 0.0909,
+        "cibil_score": 0.0909,
+        "residential_assets_value": 0.0909,
+        "commercial_assets_value": 0.0909,
+        "luxury_assets_value": 0.0909,
+        "bank_asset_value": 0.0909
+      }
+    },
+    "random_forest": {
+      "name": "Random Forest Classifier",
+      "short_name": "Random Forest",
+      "family": "Bagged Decision Trees",
+      "recommended": false,
+      "badge": "Strong Baseline",
+      "recommendation_reason": "Parallel bagged decision-tree ensemble that reduces variance and handles outliers well, though usually slightly behind gradient boosting on sharp margins.",
+      "strengths": [
+        "Robust against extreme asset/income outliers via bootstrap aggregation",
+        "Minimal hyperparameter sensitivity",
+        "Interpretable Gini feature importance rankings"
+      ],
+      "id": "random_forest",
+      "artifact": "models/random_forest.pkl",
+      "metrics": {
+        "accuracy": 0.9719,
+        "precision": 0.9739,
+        "recall": 0.9812,
+        "f1_weighted": 0.9719,
+        "roc_auc": 0.9762,
+        "cv_f1_mean": 0.9667,
+        "cv_f1_std": 0.0092,
+        "train_time_ms": 491.7,
+        "test_infer_ms": 134.35
+      },
+      "feature_importances": {
+        "no_of_dependents": 0.005,
+        "education": 0.0015,
+        "self_employed": 0.0017,
+        "income_annum": 0.0175,
+        "loan_amount": 0.0254,
+        "loan_term": 0.0351,
+        "cibil_score": 0.8541,
+        "residential_assets_value": 0.0161,
+        "commercial_assets_value": 0.0133,
+        "luxury_assets_value": 0.0149,
+        "bank_asset_value": 0.0155
+      }
+    },
+    "logistic_regression": {
+      "name": "Logistic Regression",
+      "short_name": "Logistic Reg.",
+      "family": "Linear Probabilistic Model",
+      "recommended": false,
+      "badge": "Linear Baseline",
+      "recommendation_reason": "Transparent linear baseline useful for auditability and benchmarking, but underfits non-linear CIBIL-vs-term credit interactions.",
+      "strengths": [
+        "Directly interpretable feature weights and odds ratios",
+        "Ultra-fast sub-millisecond inference",
+        "Well-calibrated linear baseline for validating tree models"
+      ],
+      "id": "logistic_regression",
+      "artifact": "models/logistic_regression.pkl",
+      "metrics": {
+        "accuracy": 0.9227,
+        "precision": 0.93,
+        "recall": 0.9475,
+        "f1_weighted": 0.9225,
+        "roc_auc": 0.9663,
+        "cv_f1_mean": 0.928,
+        "cv_f1_std": 0.0132,
+        "train_time_ms": 8.2,
+        "test_infer_ms": 1.95
+      },
+      "feature_importances": {
+        "no_of_dependents": 0.004,
+        "education": 0.0021,
+        "self_employed": 0.0154,
+        "income_annum": 0.0892,
+        "loan_amount": 0.0942,
+        "loan_term": 0.094,
+        "cibil_score": 0.6423,
+        "residential_assets_value": 0.0164,
+        "commercial_assets_value": 0.0062,
+        "luxury_assets_value": 0.0221,
+        "bank_asset_value": 0.0141
+      }
+    }
+  },
+  "best_evaluated_model": "xgboost"
+}
