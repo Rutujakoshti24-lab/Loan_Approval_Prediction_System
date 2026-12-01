@@ -6,7 +6,9 @@
 [![XGBoost](https://img.shields.io/badge/Recommended-XGBoost-orange)](https://xgboost.readthedocs.io/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-HistGB%20%7C%20RF%20%7C%20LogReg-F7931E?logo=scikitlearn)](https://scikit-learn.org/)
 [![Flask](https://img.shields.io/badge/Framework-Flask-black?logo=flask)](https://flask.palletsprojects.com/)
-[![Deployment](https://img.shields.io/badge/Deployment-Render-purple)](https://render.com/)
+[![Deployment](https://img.shields.io/badge/Deployment-Render-purple)](https://loan-approval-prediction-multi-model.onrender.com/)
+
+**[🚀 Live Demo](https://loan-approval-prediction-multi-model.onrender.com/)** · **[💻 GitHub Repository](https://github.com/Rutujakoshti24-lab/Loan_Approval_Prediction_System)**
 
 ## 📌 Project Overview
 
@@ -118,13 +120,23 @@ pytest
 
 ---
 
+## 🌐 Live Application
+
+Try the hosted multi-algorithm application on Render:
+
+**🔗 [Loan Approval Prediction — Live Demo](https://loan-approval-prediction-multi-model.onrender.com/)**
+
+*(On Render's free tier, the service may take a moment to wake up if it has been idle.)*
+
+---
+
 ## ☁️ Deploying to Render
 
-This project includes both `Procfile` and `render.yaml`:
+This project includes `.python-version`, `Procfile`, and `render.yaml`:
 1. Push this directory to GitHub.
 2. Create a new **Web Service** (or **Blueprint**) on [Render](https://render.com/).
 3. Build command: `pip install -r requirements.txt`
-4. Start command: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4`
+4. Start command: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4`
 5. Health check path: `/health`
 
 ---
